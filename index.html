@@ -1,0 +1,1235 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Смена категории — как бренды перестали продавать предмет</title>
+<style>
+:root{
+  --bg:#0d0c0b; --bg2:#141311; --ink:#f3efe9; --dim:#a09990; --line:#2a2724;
+  --accent:#c9a227; --accent2:#e2603f;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:"Georgia","Times New Roman",serif;
+  font-size:18px; line-height:1.6; -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4,.ui{font-family:"Helvetica Neue",Arial,sans-serif}
+img{max-width:100%;display:block}
+a{color:var(--accent)}
+
+/* ---------- nav ---------- */
+#nav{position:sticky;top:0;z-index:50;background:rgba(13,12,11,.92);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);}
+#nav .in{max-width:1400px;margin:0 auto;padding:10px 24px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+#nav b{font-family:"Helvetica Neue",Arial,sans-serif;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);margin-right:10px}
+#nav a{font-family:"Helvetica Neue",Arial,sans-serif;font-size:12px;letter-spacing:.04em;color:var(--dim);text-decoration:none;
+  padding:5px 10px;border:1px solid var(--line);border-radius:100px;white-space:nowrap}
+#nav a:hover{color:var(--ink);border-color:var(--dim)}
+
+/* ---------- layout ---------- */
+section{padding:96px 24px;border-bottom:1px solid var(--line)}
+.wrap{max-width:1180px;margin:0 auto}
+.wide{max-width:1400px;margin:0 auto}
+.kicker{font-family:"Helvetica Neue",Arial,sans-serif;font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--accent);margin:0 0 18px}
+h1{font-size:clamp(38px,7vw,88px);line-height:1.02;margin:0 0 24px;letter-spacing:-.02em;font-weight:700}
+h2{font-size:clamp(30px,4.4vw,54px);line-height:1.08;margin:0 0 20px;letter-spacing:-.015em}
+h3{font-size:22px;margin:0 0 12px;letter-spacing:-.01em}
+h4{font-family:"Helvetica Neue",Arial,sans-serif;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);margin:0 0 14px;font-weight:600}
+p{margin:0 0 18px;max-width:70ch}
+.lead{font-size:clamp(20px,2.4vw,27px);line-height:1.45;color:#e8e2d9}
+.dim{color:var(--dim)}
+.small{font-size:15px;line-height:1.55}
+ul{margin:0 0 18px;padding-left:0;list-style:none}
+li{margin:0 0 12px;padding-left:26px;position:relative}
+li:before{content:"";position:absolute;left:6px;top:12px;width:6px;height:1px;background:var(--accent)}
+ol{padding-left:22px} ol li{padding-left:6px} ol li:before{display:none}
+
+/* ---------- cover ---------- */
+#cover{min-height:96vh;display:flex;align-items:center;position:relative;overflow:hidden;padding-top:70px}
+#cover .mosaic{position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:1fr;opacity:.22;filter:grayscale(.35)}
+#cover .mosaic img{width:100%;height:100%;object-fit:cover}
+#cover .in{position:relative;z-index:2;max-width:1180px;margin:0 auto;width:100%}
+#cover .veil{position:absolute;inset:0;background:radial-gradient(120% 90% at 20% 45%,rgba(13,12,11,.97) 30%,rgba(13,12,11,.62) 100%)}
+
+/* ---------- case ---------- */
+.case-hero{position:relative;min-height:78vh;display:flex;align-items:flex-end;overflow:hidden;
+  border-bottom:1px solid var(--line)}
+.case-hero>img,.case-hero>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.case-hero .sh{position:absolute;inset:0;background:linear-gradient(0deg,rgba(13,12,11,.96) 5%,rgba(13,12,11,.35) 55%,rgba(13,12,11,.7) 100%)}
+.case-hero .in{position:relative;z-index:2;max-width:1180px;margin:0 auto;width:100%;padding:0 24px 64px}
+.num{font-family:"Helvetica Neue",Arial,sans-serif;font-size:13px;letter-spacing:.3em;color:var(--accent);margin-bottom:14px}
+.hero-sub{font-size:clamp(18px,2.2vw,24px);color:#ded7cd;max-width:44ch}
+
+/* before / after */
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin:34px 0}
+.ba>div{position:relative;background:var(--bg2)}
+.ba figure{margin:0}
+.ba img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.ba .tag{position:absolute;top:0;left:0;background:var(--bg);color:var(--ink);
+  font-family:"Helvetica Neue",Arial,sans-serif;font-size:11px;letter-spacing:.22em;padding:8px 14px;z-index:3}
+.ba .tag.was{color:var(--dim)} .ba .tag.now{color:var(--accent)}
+.ba figcaption{font-size:13px;color:var(--dim);padding:12px 14px 16px;line-height:1.45}
+
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:start}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.grid3 img{width:100%;aspect-ratio:3/4;object-fit:cover}
+
+/* numbers */
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:2px;margin:34px 0;
+  border:1px solid var(--line)}
+.nums div{padding:26px 22px;border-right:1px solid var(--line);background:var(--bg2)}
+.nums div:last-child{border-right:0}
+.nums .v{font-family:"Helvetica Neue",Arial,sans-serif;font-size:clamp(26px,3.4vw,40px);font-weight:700;
+  letter-spacing:-.03em;line-height:1;margin-bottom:10px}
+.nums .v.up{color:var(--accent)}
+.nums .v.down{color:var(--accent2)}
+.nums .l{font-size:13px;color:var(--dim);line-height:1.4}
+
+blockquote{margin:34px 0;padding:26px 0 26px 30px;border-left:2px solid var(--accent);
+  font-size:clamp(20px,2.3vw,27px);line-height:1.4;font-style:italic;color:#efe9e0;max-width:60ch}
+blockquote cite{display:block;margin-top:14px;font-size:14px;font-style:normal;color:var(--dim);font-family:"Helvetica Neue",Arial,sans-serif}
+
+.box{border:1px solid var(--line);background:var(--bg2);padding:28px 30px;margin:28px 0}
+.box.why{border-left:2px solid var(--accent2)}
+.box.take{border-left:2px solid var(--accent)}
+.box h4{margin-bottom:12px}
+.box p:last-child,.box ul:last-child{margin-bottom:0}
+
+/* video facade */
+.vid{position:relative;cursor:pointer;background:#000;overflow:hidden;margin:12px 0}
+.vid img{width:100%;aspect-ratio:16/9;object-fit:cover;opacity:.72;transition:.3s}
+.vid:hover img{opacity:1;transform:scale(1.02)}
+.vid .play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.vid .play span{width:64px;height:64px;border-radius:50%;background:rgba(13,12,11,.72);border:1px solid rgba(243,239,233,.5);
+  display:flex;align-items:center;justify-content:center;color:#fff;font-size:20px;padding-left:5px}
+.vid .cap{position:absolute;left:0;bottom:0;right:0;padding:16px 18px;
+  background:linear-gradient(0deg,rgba(0,0,0,.9),transparent);
+  font-family:"Helvetica Neue",Arial,sans-serif;font-size:13px;color:#e8e2d9;pointer-events:none}
+.vid iframe{width:100%;aspect-ratio:16/9;border:0;display:block}
+.vid .yt{position:absolute;top:12px;right:12px;z-index:4;
+  font-family:"Helvetica Neue",Arial,sans-serif;font-size:11px;letter-spacing:.1em;text-transform:uppercase;
+  color:#e8e2d9;text-decoration:none;background:rgba(13,12,11,.78);border:1px solid rgba(243,239,233,.28);
+  padding:7px 11px;border-radius:100px;transition:.2s}
+.vid .yt:hover{background:#c9a227;color:#0d0c0b;border-color:#c9a227}
+.vidnote{font-size:13px;color:var(--dim);margin:-14px 0 26px;font-family:"Helvetica Neue",Arial,sans-serif}
+.vidrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;margin:30px 0}
+
+/* table */
+.tbl{width:100%;border-collapse:collapse;margin:30px 0;font-size:16px}
+.tbl th,.tbl td{text-align:left;padding:16px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl th{font-family:"Helvetica Neue",Arial,sans-serif;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);font-weight:600}
+.tbl td:first-child{font-family:"Helvetica Neue",Arial,sans-serif;font-weight:700;white-space:nowrap}
+.tblwrap{overflow-x:auto}
+
+/* laws */
+.laws{counter-reset:l}
+.law{display:grid;grid-template-columns:78px 1fr;gap:24px;padding:30px 0;border-top:1px solid var(--line)}
+.law:before{counter-increment:l;content:counter(l,decimal-leading-zero);
+  font-family:"Helvetica Neue",Arial,sans-serif;font-size:34px;font-weight:700;color:var(--line);line-height:1}
+.law h3{margin-bottom:8px}
+.law p{margin:0;color:var(--dim)}
+
+figure{margin:0 0 8px}
+figcaption{font-size:13px;color:var(--dim);padding-top:10px;line-height:1.45}
+.broken img{display:none}
+.broken{border:1px dashed var(--line);padding:18px;background:var(--bg2)}
+.broken figcaption{padding-top:0}
+.broken:before{content:"фото не загрузилось — нужен интернет";display:block;font-size:11px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--line);margin-bottom:8px;font-family:"Helvetica Neue",Arial,sans-serif}
+
+hr{border:0;border-top:1px solid var(--line);margin:44px 0}
+.src{font-size:14px;line-height:1.7;columns:2;column-gap:44px}
+.src a{color:var(--dim);text-decoration:none;border-bottom:1px solid var(--line)}
+.src a:hover{color:var(--accent)}
+
+@media (max-width:900px){
+  body{font-size:17px}
+  section{padding:64px 20px}
+  .grid2,.ba{grid-template-columns:1fr}
+  .grid3{grid-template-columns:1fr 1fr}
+  .nums div{border-right:0;border-bottom:1px solid var(--line)}
+  #cover .mosaic{grid-template-columns:repeat(2,1fr)}
+  .src{columns:1}
+  .law{grid-template-columns:52px 1fr;gap:16px}
+}
+</style>
+</head>
+<body>
+
+<nav id="nav"><div class="in">
+  <b>Кейсы</b>
+  <a href="#rh">RH</a><a href="#casper">Casper</a><a href="#muuto">Muuto</a><a href="#vipp">Vipp</a>
+  <a href="#floyd">Floyd</a><a href="#string">String</a><a href="#yeti">Yeti</a><a href="#hastens">Hästens</a>
+  <a href="#smeg">Smeg</a><a href="#lecreuset">Le Creuset</a><a href="#aesop">Aesop</a><a href="#hm">Herman Miller</a>
+  <a href="#svod">Сводка</a><a href="#zakony">Законы</a><a href="#tebe">Тебе</a>
+</div></nav>
+
+<!-- ================= COVER ================= -->
+<section id="cover">
+  <div class="mosaic">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/RH_Yountville_-_January_2019_-_Stierch_04.jpg/1280px-RH_Yountville_-_January_2019_-_Stierch_04.jpg" alt="">
+    <img src="https://media.umbraco.io/vipp-com-2/exgplbok/vipp-shelter-fall-outside-01.jpg?width=1200&format=webp" alt="">
+    <img src="https://static.dezeen.com/uploads/2025/03/Muuto-Milan-Apartment-Milan-design-week-2025_dezeen_2364_col_1.jpg" alt="">
+    <img src="https://commerce-services.bindgarn.com/media/storyblok/f/281765/1920x2403/f081eae366/hallway-l.jpg" alt="">
+    <img src="https://static.dezeen.com/uploads/2024/07/aesop-store-copenhagen-sq.jpg" alt="">
+    <img src="https://media.umbraco.io/vipp-com-2/ykrcqz2l/vipp-v3-kitchen-cold-hawaii-02.jpg?width=1200&format=webp" alt="">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/Casper_Dadeland_Mall%2C_2021.jpg/1280px-Casper_Dadeland_Mall%2C_2021.jpg" alt="">
+    <img src="https://floydhome.com/cdn/shop/files/homepage-sofa.jpg" alt="">
+  </div>
+  <div class="veil"></div>
+  <div class="in">
+    <p class="kicker">Исследование · 12 брендов · реальные цифры</p>
+    <h1>Смена<br>категории</h1>
+    <p class="lead">Как мебельные и home-бренды перестали продавать предмет<br>
+    и начали продавать <em>образ себя</em>.</p>
+    <p class="small dim" style="max-width:56ch">Во всех кейсах физический продукт почти не менялся.
+    Менялось то, кем человек себя чувствует, когда его покупает. Здесь — что именно они сделали,
+    сколько это дало в деньгах, и почему конкуренты не смогли повторить.</p>
+  </div>
+</section>
+
+<!-- ================= THESIS ================= -->
+<section>
+  <div class="wrap">
+    <p class="kicker">Механика в одном экране</p>
+    <h2>Три слоя, за которые платят по-разному</h2>
+    <div class="grid2">
+      <div>
+        <ul>
+          <li><strong>Слой 1. Функция.</strong> Что предмет делает. На этом слое сравнивают характеристики и торгуются.
+          Здесь живёт отзыв «плотный поролон, хорошая фурнитура».</li>
+          <li><strong>Слой 2. Категория.</strong> В каком ряду предмет стоит. Определяет, с кем тебя сравнивают
+          и какая цена вообще считается нормальной.</li>
+          <li><strong>Слой 3. Идентичность.</strong> Кем становится человек, купивший это. Здесь формируется цена,
+          которую невозможно обосновать сметой.</li>
+        </ul>
+        <p>Почти все производители воюют на первом слое. Все двенадцать брендов ниже ушли на второй и третий.</p>
+      </div>
+      <div>
+        <div class="box take">
+          <h4>Важное наблюдение</h4>
+          <p>Покупатель выбирает третьим слоем, а объясняет — первым. Поэтому каждому эмоциональному
+          выбору нужно <strong>рациональное прикрытие</strong>.</p>
+          <p class="small dim" style="margin:0">Floyd: «она прослужит вечно и переедет со мной».<br>
+          RH: «это инвестиция в timeless-качество».<br>
+          Casper: «это вложение в здоровье».<br>
+          Le Creuset: «её унаследуют дети».</p>
+        </div>
+        <div class="box">
+          <h4>Структура каждого кейса</h4>
+          <p class="small" style="margin:0">Было → Что сделали → Цифры → Язык бренда →
+          Почему конкуренты не скопировали → Что забрать себе.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 1. RH ================= -->
+<div class="case-hero" id="rh">
+  <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/RH_Yountville_-_January_2019_-_Stierch_04.jpg/1280px-RH_Yountville_-_January_2019_-_Stierch_04.jpg" alt="RH Yountville">
+  <div class="sh"></div>
+  <div class="in">
+    <p class="num">01</p>
+    <h2>RH — из «Restoration Hardware» в американский Hermès</h2>
+    <p class="hero-sub">Убрать из названия слово, обозначающее товар. Поднять цены во время рецессии.
+    Превратить каталог в книгу, а магазин — в усадьбу.</p>
+  </div>
+</div>
+<section>
+  <div class="wrap">
+    <div class="ba">
+      <div><span class="tag was">БЫЛО</span>
+        <figure>
+          <img src="https://upload.wikimedia.org/wikipedia/commons/d/dc/Winter_2005_Bed_%26_Bath_Linens_Presentation%2C_Restoration_Hardware_South_Coast_Plaza.JPG" alt="Restoration Hardware в молле, 2005">
+          <figcaption>Restoration Hardware, South Coast Plaza, зима 2005. Магазин в торговом центре,
+          выкладка постельного белья, тысячи SKU, покупатель среднего класса.</figcaption>
+        </figure>
+      </div>
+      <div><span class="tag now">СТАЛО</span>
+        <figure>
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/RH_Yountville_-_January_2019_-_Stierch_02.jpg/1280px-RH_Yountville_-_January_2019_-_Stierch_02.jpg" alt="RH Yountville 2019">
+          <figcaption>RH Yountville, Калифорния, 2019. Не магазин, а поместье: сады, галерея, вино,
+          рестораны. Мебель стоит внутри сценария жизни, а не на полке.</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div>
+        <h3>Было</h3>
+        <p>1979 год, Эврика, Калифорния. Стивен Гордон реставрирует викторианский дом, не может найти нормальную
+        фурнитуру и открывает магазин фурнитуры. Дверные ручки, краны, полотенцесушители, карнизы.
+        В девяностых бизнес дрейфует от фурнитуры к мебели и разрастается до сотни магазинов.</p>
+        <p>К 2001 году — более 100 магазинов в 31 штате и около $370 млн выручки, но ассортимент эклектичен без
+        внятной логики, продажи проседают. В 2001 приходит Гэри Фридман, бывший президент Pottery Barn.
+        В 2008 компанию, стоявшую на грани, выкупают в частные руки.</p>
+        <h3>Что сделали</h3>
+        <ul>
+          <li><strong>Убрали из названия слово о товаре.</strong> «Restoration Hardware» → «RH».
+          Hardware — это скобяные изделия; с таким словом на фасаде подняться в люкс невозможно.</li>
+          <li><strong>Подняли цены во время рецессии</strong>, когда весь рынок резал.</li>
+          <li><strong>Сократили ассортимент</strong> и увеличили глубину по оставшимся линиям.</li>
+          <li><strong>Каталог превратили в Source Book</strong> — том на сотни страниц, который не выбрасывают,
+          а кладут на журнальный столик. Носитель сменил категорию раньше, чем продукт.</li>
+          <li><strong>Магазин превратили в Gallery.</strong> Тысячи квадратных метров, часто в исторических зданиях,
+          с ресторанами, винными барами, оранжереями.</li>
+          <li><strong>Скидки заменили членством.</strong> Годовая программа RH Members (сегодня $200/год) даёт 25%
+          на всё — но это не распродажа, а принадлежность к клубу.</li>
+        </ul>
+      </div>
+      <div>
+        <div class="nums">
+          <div><div class="v">$958M</div><div class="l">выручка 2012 года, на момент IPO</div></div>
+          <div><div class="v up">$2,6 млрд</div><div class="l">2019 год, чистая прибыль $220 млн</div></div>
+        </div>
+        <div class="nums">
+          <div><div class="v up">$3,76 млрд</div><div class="l">пик — финансовый 2022 год</div></div>
+          <div><div class="v">$3,18 млрд</div><div class="l">финансовый 2024 год, рост 5% год к году</div></div>
+        </div>
+        <blockquote>Каждый luxury-бренд — от Chanel до Cartier, от Louis Vuitton до Hermès — родился на вершине
+        люксовой горы. Ни один бренд ещё не начинал у подножия и не поднимался наверх. Мы верим, что RH станет первым.
+        <cite>Гэри Фридман, письмо акционерам (пересказ)</cite></blockquote>
+        <figure>
+          <img src="https://upload.wikimedia.org/wikipedia/commons/1/11/1st_Floor_setting_by_-_Restoration_Hardware.jpeg" alt="Интерьер RH">
+          <figcaption>Внутри галереи RH: не выкладка товара, а жилая сцена целиком.</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="grid3" style="margin:34px 0">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/d/d5/Eureka_Restoration_Hardware.jpg" alt="Первый магазин в Эврике">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/3/32/Spring_2006_Presentation%2C_Restoration_Hardware_South_Coast_Plaza.JPG" alt="Витрина 2006">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a0/RH_Yountville_-_January_2019_-_Stierch_01.jpg/1280px-RH_Yountville_-_January_2019_-_Stierch_01.jpg" alt="RH Yountville сад">
+    </div>
+    <p class="small dim">Слева направо: исторический магазин в Эврике, где всё началось · витрина в молле, весна 2006 ·
+    сад галереи RH Yountville, 2019. Один и тот же бизнес с разницей в тринадцать лет.</p>
+
+    <div class="vidrow">
+      <div class="vid" data-id="TslubQTRhPA">
+        <img src="https://i.ytimg.com/vi/TslubQTRhPA/maxresdefault.jpg" alt="">
+        <div class="play"><span>▶</span></div>
+        <div class="cap">RH New York — как выглядит «галерея» вместо магазина</div>
+      </div>
+      <div class="vid" data-id="clZeqabWBSc">
+        <img src="https://i.ytimg.com/vi/clZeqabWBSc/maxresdefault.jpg" alt="">
+        <div class="play"><span>▶</span></div>
+        <div class="cap">Гэри Фридман о стратегии RH (CNBC)</div>
+      </div>
+    </div>
+
+    <div class="box why">
+      <h4>Почему конкуренты не скопировали</h4>
+      <p>Pottery Barn и Crate&amp;Barrel не могут поднять цены — они мгновенно потеряют текущую аудиторию,
+      на которой стоит весь их оборот. Чтобы повторить ход RH, надо сначала уничтожить существующую розницу,
+      а на это не подпишутся акционеры. RH прошли через почти-банкротство — отсюда готовность к радикальным шагам.
+      <strong>Способность на такой манёвр — это функция того, сколько тебе есть что терять.</strong></p>
+    </div>
+    <div class="box take">
+      <h4>Что забрать себе</h4>
+      <p>Категорию можно сменить, поменяв не продукт, а <em>носитель коммуникации</em>. Каталог → книга.
+      Шоурум → пространство, где хочется остаться. Скидка → членство. Это дешевле, чем разрабатывать новую линейку,
+      и работает быстрее.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 2. CASPER ================= -->
+<div class="case-hero" id="casper">
+  <img src="https://static.dezeen.com/uploads/2018/07/the-dreamery-casper-interiors-new-york-city-usa_dezeen_sq.jpg" alt="Casper The Dreamery">
+  <div class="sh"></div>
+  <div class="in">
+    <p class="num">02</p>
+    <h2>Casper — из «матраса» в третий столп wellness</h2>
+    <p class="hero-sub">Переписали границы рынка прямо в документах для IPO: не матрасы на $15 млрд,
+    а «экономика сна» на $432 млрд.</p>
+  </div>
+</div>
+<section>
+  <div class="wrap">
+    <div class="grid2">
+      <div>
+        <h3>Было</h3>
+        <p>Стартап 2014 года с одним матрасом в коробке. Категория — «матрасы»: Serta, Sealy, Tempur.
+        В этой категории соревнуются пружинами, плотностью пены и глубиной скидки в Чёрную пятницу.</p>
+        <h3>Что сделали</h3>
+        <ul>
+          <li><strong>Переопределили рынок в проспекте IPO.</strong> В S-1 прямым текстом: мы верим, что сон
+          стремительно становится третьим столпом wellness — рядом с фитнесом и питанием. Адресуемый рынок
+          оценили в $432 млрд и назвали «Sleep Economy». Это не маркетинговый слоган, а юридический документ.</li>
+          <li><strong>Расширились с одного продукта до линейки:</strong> лампы Glow, подушки, простыни, лежанки
+          для собак — всё, что относится к сну как к ритуалу.</li>
+          <li><strong>Магазины сделали не транзакционными, а опытными:</strong> Sleep Shops, а в Нью-Йорке —
+          The Dreamery, где можно было прийти и поспать сорок пять минут.</li>
+          <li><strong>Научный контент:</strong> Sleep Lab, гайды по гигиене сна. Бренд говорит голосом
+          исследователя, а не продавца.</li>
+        </ul>
+      </div>
+      <div>
+        <div class="nums">
+          <div><div class="v">~$250M</div><div class="l">2018</div></div>
+          <div><div class="v up">$357,9M</div><div class="l">2019, +43%</div></div>
+          <div><div class="v up">$497M</div><div class="l">2020</div></div>
+        </div>
+        <div class="nums">
+          <div><div class="v down">$12</div><div class="l">цена IPO, февраль 2020 — ниже заявленного коридора $17–19</div></div>
+          <div><div class="v down">$6,90</div><div class="l">цена выкупа Durational Capital, ноябрь 2021 — уход с биржи</div></div>
+        </div>
+        <blockquote>Мы верим, что сон стремительно становится третьим столпом wellness.
+        <cite>Casper Sleep Inc., форма S-1</cite></blockquote>
+        <figure>
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/Casper_Dadeland_Mall%2C_2021.jpg/1280px-Casper_Dadeland_Mall%2C_2021.jpg" alt="Магазин Casper">
+          <figcaption>Розничная точка Casper, 2021. Спальня как выставочный зал, а не ряды матрасов.</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="vidrow">
+      <div class="vid" data-id="OeyYcT2_hs8">
+        <img src="https://i.ytimg.com/vi/OeyYcT2_hs8/maxresdefault.jpg" alt="">
+        <div class="play"><span>▶</span></div>
+        <div class="cap">CNBC: как Casper переизобрёл индустрию сна</div>
+      </div>
+      <div class="vid" data-id="rcaSvacEvew">
+        <img src="https://i.ytimg.com/vi/rcaSvacEvew/maxresdefault.jpg" alt="">
+        <div class="play"><span>▶</span></div>
+        <div class="cap">Рекламный язык бренда: сон как ритуал, а не как товар</div>
+      </div>
+    </div>
+
+    <div class="box why">
+      <h4>Почему конкуренты не скопировали</h4>
+      <p>Serta не может заявлять «wellness» и одновременно продаваться в Costco со скидкой 40% в Чёрную пятницу.
+      Позиционирование и промо-механика — сообщающиеся сосуды: как только вы включаете глубокую скидку,
+      третий слой обнуляется и вы возвращаетесь на первый.</p>
+    </div>
+    <div class="box take">
+      <h4>Что забрать себе — и о чём предупреждает этот кейс</h4>
+      <p>Casper — единственный здесь кейс с двумя разными выводами. <strong>Категорию они переопределили блестяще:</strong>
+      само выражение «экономика сна» вошло в отраслевой язык. <strong>Юнит-экономику — нет:</strong> расходы на
+      привлечение росли быстрее выручки, и биржа это отказалась оплачивать.</p>
+      <p style="margin:0">Смена категории поднимает потолок цены. Она не чинит маржу, себестоимость и стоимость
+      привлечения клиента. Это разные задачи, и вторую нельзя решить рассказыванием истории.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 3. MUUTO ================= -->
+<div class="case-hero" id="muuto">
+  <img src="https://static.dezeen.com/uploads/2025/03/Muuto-Milan-Apartment-Milan-design-week-2025_dezeen_2364_col_1.jpg" alt="Muuto">
+  <div class="sh"></div>
+  <div class="in">
+    <p class="num">03</p>
+    <h2>Muuto — из «ещё одного скандинавского бренда» в новую перспективу</h2>
+    <p class="hero-sub">Заняли пустоту между дешёвой IKEA и дорогим Fritz Hansen — и назвали её словом,
+    вынесенным в само имя компании.</p>
+  </div>
+</div>
+<section>
+  <div class="wrap">
+    <div class="grid2">
+      <div>
+        <h3>Было</h3>
+        <p>2006 год, Копенгаген. Ещё один датский дизайн-бренд на рынке, где датских дизайн-брендов уже избыток.
+        Снизу — IKEA с недостижимой ценой, сверху — Fritz Hansen и Carl Hansen с недостижимым наследием
+        (Арне Якобсен, Ханс Вегнер). В середине — пустота.</p>
+        <h3>Что сделали</h3>
+        <ul>
+          <li><strong>Имя как позиционирование.</strong> Muuto — от финского <em>muutos</em>, «новая перспектива».
+          Не «наследие», а «новый взгляд на скандинавский дизайн».</li>
+          <li><strong>Только современные дизайнеры.</strong> Принципиально никаких переизданий классики —
+          иначе бренд превращается в архив и конкурирует с Fritz Hansen на его поле.</li>
+          <li><strong>«Resimercial».</strong> Одна и та же мебель стоит в офисе стартапа и дома у архитектора.
+          Один продукт закрывает два рынка, а покупатель офисной мебели получает право чувствовать себя дома.</li>
+          <li><strong>Канал как сигнал.</strong> Продвижение через архитекторов и дизайнеров, а не через масс-ритейл.
+          Кто тебя рекомендует — тем ты и являешься.</li>
+          <li><strong>«Affordable luxury»</strong> — прямое называние своей полки, чтобы покупатель не сравнивал
+          ни с IKEA, ни с Fritz Hansen.</li>
+        </ul>
+      </div>
+      <div>
+        <div class="nums">
+          <div><div class="v up">33%</div><div class="l">среднегодовой рост выручки за три года до сделки</div></div>
+          <div><div class="v">~$75M</div><div class="l">выручка на момент продажи</div></div>
+        </div>
+        <div class="nums">
+          <div><div class="v up">~$21M</div><div class="l">EBITDA, рост более 40% в год</div></div>
+          <div><div class="v up">$300M</div><div class="l">цена покупки Knoll, декабрь 2017 — около 4× выручки</div></div>
+        </div>
+        <blockquote>Новая перспектива на скандинавский дизайн.
+        <cite>Позиционирующая формула Muuto</cite></blockquote>
+        <div class="vid" data-id="7Bez3n_kcOA">
+          <img src="https://i.ytimg.com/vi/7Bez3n_kcOA/maxresdefault.jpg" alt="">
+          <div class="play"><span>▶</span></div>
+          <div class="cap">Внутри скандинавского дизайна: история кресла Fiber</div>
+        </div>
+      </div>
+    </div>
+    <div class="box why">
+      <h4>Почему конкуренты не скопировали</h4>
+      <p>IKEA не может пойти вверх — весь её механизм построен на объёме и цене. Fritz Hansen не может стать
+      «новым взглядом», потому что вся его ценность в том, что он старый. Muuto заняли позицию, недоступную
+      обоим соседям <em>именно из-за их силы</em>.</p>
+    </div>
+    <div class="box take">
+      <h4>Что забрать себе</h4>
+      <p>Ищите не свободную нишу по продукту, а свободную нишу по <em>невозможности</em>: что не может сказать
+      о себе лидер сверху и что не может сказать лидер снизу. Эта фраза и есть ваша позиция.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 4. VIPP ================= -->
+<div class="case-hero" id="vipp">
+  <video autoplay muted loop playsinline poster="https://media.umbraco.io/vipp-com-2/exgplbok/vipp-shelter-fall-outside-01.jpg?width=1600&format=webp">
+    <source src="https://media.umbraco.io/vipp-com-2/5e4jx5rp/shelter_02_optimized.mp4" type="video/mp4">
+  </video>
+  <div class="sh"></div>
+  <div class="in">
+    <p class="num">04</p>
+    <h2>Vipp — из мусорного ведра в дизайн-империю</h2>
+    <p class="hero-sub">Пятьдесят семь лет не меняли продукт. Именно это и стало главным активом.</p>
+  </div>
+</div>
+<section>
+  <div class="wrap">
+    <div class="ba">
+      <div><span class="tag was">1939</span>
+        <figure>
+          <img src="https://media.umbraco.io/vipp-com-2/5xcnidg0/vipp-marie-nielsens-hairdressingsaloon-low.jpg?width=1200&format=webp" alt="Парикмахерская Мари Нильсен">
+          <figcaption>Парикмахерский салон Мари Нильсен в Раннерсе. Именно для него муж Мари, металлист
+          Хольгер Нильсен, сделал три педальных ведра.</figcaption>
+        </figure>
+      </div>
+      <div><span class="tag now">СЕГОДНЯ</span>
+        <figure>
+          <img src="https://media.umbraco.io/vipp-com-2/exgplbok/vipp-shelter-fall-outside-01.jpg?width=1400&format=webp" alt="Vipp Shelter">
+          <figcaption>Vipp Shelter — сборный дом. Та же эстетика чёрного металла, что и у ведра 1939 года,
+          масштабированная до архитектуры.</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div>
+        <h3>Было</h3>
+        <p>1939 год, Дания. Хольгер Нильсен женится на Мари Аксельсен, которая открывает парикмахерскую в Раннерсе.
+        Для её салона он делает три педальных ведра. Название — звукоподражательное: «vipp» — датское слово
+        для движения откидывающейся крышки.</p>
+        <p>Клиенты салона начинают просить такие же. Появляется штучное производство, потом токарный станок,
+        потом фабрика. Основной покупатель — врачебные кабинеты. И так пятьдесят семь лет: одна компания, один продукт.</p>
+        <h3>Что сделали</h3>
+        <ul>
+          <li><strong>Не меняли продукт.</strong> Это ключевое. Не «мы обновили классику», а «это буквально то же самое».</li>
+          <li><strong>В ноябре 2009 ведро приняли в постоянную коллекцию MoMA</strong> — архитектуры и дизайна.
+          В музее оно впервые в своей истории работает как чистый декор, а не как ёмкость для мусора.</li>
+          <li><strong>Расширялись не «новыми продуктами», а новыми пространствами для одной философии.</strong>
+          Ёршик → аксессуары ванной → кухня → жилой дом Shelter → отели. Каждый шаг — та же индустриальная эстетика,
+          чёрный металл и резина, просто в другом масштабе.</li>
+          <li><strong>Собственные места проживания бренда:</strong> гостевые дома и отели в Дании, Италии и других
+          странах, где можно ночевать внутри Vipp целиком.</li>
+        </ul>
+      </div>
+      <div>
+        <div class="nums">
+          <div><div class="v">1939</div><div class="l">год, с которого продукт не меняли</div></div>
+          <div><div class="v">2009</div><div class="l">принят в постоянную коллекцию MoMA</div></div>
+        </div>
+        <div class="nums">
+          <div><div class="v">~$300</div><div class="l">цена ведра</div></div>
+          <div><div class="v up">от $50 000</div><div class="l">цена кухни</div></div>
+        </div>
+        <blockquote>От Мари до MoMA и дальше.
+        <cite>Vipp, формулировка собственной истории</cite></blockquote>
+        <figure>
+          <img src="https://media.umbraco.io/vipp-com-2/otjiiscz/vipp-marie-holger-nielsen-01-low.jpg?width=1200&format=webp" alt="Мари и Хольгер Нильсен">
+          <figcaption>Мари и Хольгер Нильсен. Эта фотография сегодня — часть коммерческого актива компании.</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="grid3" style="margin:34px 0">
+      <img src="https://media.umbraco.io/vipp-com-2/43ypcunh/vipp-15-original-bin-beige.jpg?width=900&format=webp" alt="Ведро Vipp 15">
+      <img src="https://media.umbraco.io/vipp-com-2/ontbdzz1/vipp-home-v1-kitchen-01.jpg?width=900&format=webp" alt="Кухня Vipp">
+      <img src="https://media.umbraco.io/vipp-com-2/znmjm3f2/vipp-cold-hawaii-outside-summer-02.jpg?width=900&format=webp" alt="Vipp Cold Hawaii">
+    </div>
+    <p class="small dim">Один визуальный язык на трёх масштабах: ведро → кухня → гостевой дом.
+    Ничего не «редизайнили» — просто увеличивали.</p>
+
+    <div class="vidrow">
+      <div class="vid" data-id="lxFeYww-uew">
+        <img src="https://i.ytimg.com/vi/lxFeYww-uew/maxresdefault.jpg" alt="">
+        <div class="play"><span>▶</span></div>
+        <div class="cap">Тихая коробка посреди дикой природы — фильм о Vipp Shelter</div>
+      </div>
+      <div class="vid" data-id="94wktRg4Qk0">
+        <img src="https://i.ytimg.com/vi/94wktRg4Qk0/maxresdefault.jpg" alt="">
+        <div class="play"><span>▶</span></div>
+        <div class="cap">Vipp Shelter — анимация конструкции</div>
+      </div>
+    </div>
+
+    <div class="box why">
+      <h4>Почему конкуренты не скопировали</h4>
+      <p>Невозможно сфабриковать связку «1939 + MoMA + пятьдесят семь лет одного продукта».
+      Люксовые кухонные бренды не могут начать с мусорного ведра — у них нет этой истории и уже не будет.
+      А тот, у кого такая история есть, обычно её стесняется и прячет.</p>
+    </div>
+    <div class="box take">
+      <h4>Что забрать себе</h4>
+      <p>Если что-то в вашем производстве не менялось годами — это не отсталость, это актив, который надо
+      <em>назвать вслух</em>. «Мы делаем это по одному и тому же чертежу с такого-то года» — самый дешёвый
+      сигнал подлинности из существующих. Он ничего не стоит и его нельзя купить.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 5. FLOYD ================= -->
+<div class="case-hero" id="floyd">
+  <img src="https://floydhome.com/cdn/shop/files/homepage-sofa.jpg" alt="Floyd">
+  <div class="sh"></div>
+  <div class="in">
+    <p class="num">05</p>
+    <h2>Floyd — из плоской упаковки в «мебель для тех, кто остаётся»</h2>
+    <p class="hero-sub">Продают не диван, а отказ от одноразовой жизни.</p>
+  </div>
+</div>
+<section>
+  <div class="wrap">
+    <div class="grid2">
+      <div>
+        <h3>Было</h3>
+        <p>2013 год, Детройт. Кайл Хофф и Алекс О'Делл выкладывают на Kickstarter The Floyd Leg — металлические ножки
+        с зажимом, которые превращают любую найденную поверхность в стол. Цель — $18 000 на сотню комплектов.
+        Цель взяли за первые сутки, итог кампании — $256 273 от 1 395 человек.</p>
+        <p>Продукт был ответом на одноразовую мебель: не «купи наш стол», а «не выбрасывай то, что у тебя есть».</p>
+        <h3>Что сделали</h3>
+        <ul>
+          <li><strong>Идентичность вместо функции.</strong> «Furniture for keeping» — мебель, которую оставляют.
+          Покупатель — человек, который строит свою жизнь, а не арендует её.</li>
+          <li><strong>Модульность как обещание, а не как характеристика.</strong> Разбирается и собирается —
+          значит, переезжает с тобой. Для поколения, которое меняет квартиру раз в два года, это не удобство,
+          а эмоциональная гарантия.</li>
+          <li><strong>Программа полного цикла:</strong> мебель с дефектами и возвраты продаются со скидкой,
+          а не отправляются на свалку. Заявление «покупай меньше» подтверждено операционным процессом.</li>
+          <li><strong>Коллаборации с Airbnb</strong> в природных локациях — мебель показана в контексте образа жизни,
+          а не в интерьерной студии.</li>
+        </ul>
+      </div>
+      <div>
+        <div class="nums">
+          <div><div class="v">$18 000</div><div class="l">цель на Kickstarter, 2013</div></div>
+          <div><div class="v up">$256 273</div><div class="l">собрано от 1 395 человек</div></div>
+        </div>
+        <div class="nums">
+          <div><div class="v">$5,6M</div><div class="l">раунд A, 2018</div></div>
+          <div><div class="v up">$15M</div><div class="l">раунд B, 2021 — Walden Ventures, Beringea, La-Z-Boy, JPMorgan</div></div>
+        </div>
+        <p class="small dim">Всего привлечено около $25 млн. В январе 2025 года Floyd куплен Rize Home.</p>
+        <blockquote>Мебель, которую оставляют.
+        <cite>Floyd, «Furniture for keeping»</cite></blockquote>
+      </div>
+    </div>
+
+    <div class="grid3" style="margin:34px 0">
+      <img src="https://floydhome.com/cdn/shop/files/Text_Image_1.jpg" alt="Floyd интерьер">
+      <img src="https://floydhome.com/cdn/shop/products/TheBed_Shadow_FullQueen_wHeadboard_Black.png" alt="Floyd кровать">
+      <img src="https://floydhome.com/cdn/shop/files/Text_Image_3.jpg" alt="Floyd деталь">
+    </div>
+
+    <div class="vidrow">
+      <div class="vid" data-id="CsRqGaAnCtk">
+        <img src="https://i.ytimg.com/vi/CsRqGaAnCtk/maxresdefault.jpg" alt="">
+        <div class="play"><span>▶</span></div>
+        <div class="cap">The Floyd Sofa — «подходит куда угодно»</div>
+      </div>
+      <div class="vid" data-id="jK1MINcCVfI">
+        <img src="https://i.ytimg.com/vi/jK1MINcCVfI/maxresdefault.jpg" alt="">
+        <div class="play"><span>▶</span></div>
+        <div class="cap">В студии Floyd — как бренд говорит о себе</div>
+      </div>
+    </div>
+
+    <div class="box why">
+      <h4>Почему конкуренты не скопировали</h4>
+      <p>IKEA физически не может сказать «покупай меньше» — это уничтожит её модель. Традиционные фабрики не могут
+      уйти в прямые продажи, не разрушив отношения с дилерской сетью, которая даёт им текущую выручку.
+      Позиция Floyd защищена не патентом, а конфликтом интересов у всех остальных.</p>
+    </div>
+    <div class="box take">
+      <h4>Что забрать себе</h4>
+      <p>Самое сильное обещание мебельного бренда сегодня — не «красиво», а «останется с тобой».
+      Разборность, ремонтопригодность, доступность запчастей через десять лет — это одновременно
+      рациональное прикрытие и эмоциональное обещание. И это то, что фабрика может подтвердить делом,
+      а не только словами.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 6. STRING ================= -->
+<div class="case-hero" id="string">
+  <img src="https://commerce-services.bindgarn.com/media/storyblok/f/281765/1920x2403/f081eae366/hallway-l.jpg" alt="String">
+  <div class="sh"></div>
+  <div class="in">
+    <p class="num">06</p>
+    <h2>String — из практичной полки 1949 года в дизайн-классику</h2>
+    <p class="hero-sub">Неизменность как люксовый сигнал: «тот же дизайн с 1949 года».</p>
+  </div>
+</div>
+<section>
+  <div class="wrap">
+    <div class="grid2">
+      <div>
+        <h3>Было</h3>
+        <p>1949 год. Крупнейшее шведское издательство Bonnier объявляет конкурс: нужен идеальный книжный шкаф
+        для каждого шведа. Архитектор Нильс «Ниссе» Стриннинг вместе с женой Кайсой предлагают предельно простую вещь —
+        две «лесенки» из металлической проволоки в пластиковой оболочке и три полки. Их работа побеждает
+        среди 194 заявок со всей Европы, США и даже Австралии.</p>
+        <p>Дальше — золото Миланской триеннале 1954 года, коллекция Национального музея Швеции с 1979 года,
+        полка стоит в штаб-квартире ООН. Производство останавливается в 1974-м. К началу 2000-х компания
+        оказывается на грани банкротства.</p>
+        <h3>Что сделали</h3>
+        <ul>
+          <li><strong>2004 год — перезапуск.</strong> Пер Юсефссон и Петер Эрландссон выкупают компанию и
+          возрождают систему в тесном сотрудничестве с семьёй Стриннинг. Легитимность наследия не изобретали —
+          она уже существовала, её просто перестали игнорировать.</li>
+          <li><strong>Формулировка «тот же дизайн с 1949 года»</strong> становится основным сообщением.
+          Не «ретро», а «timeless»: разница в том, что ретро — это цитата прошлого, а timeless — отрицание времени.</li>
+          <li><strong>String Pocket</strong> — компактная версия для маленьких квартир. Тот же дизайн,
+          новая жилищная реальность.</li>
+          <li><strong>Канал — архитекторы и premium design stores</strong>, а не масс-ритейл.
+          Визуальный язык: студии архитекторов, современное искусство рядом с полкой.</li>
+        </ul>
+      </div>
+      <div>
+        <div class="nums">
+          <div><div class="v">194</div><div class="l">заявки на конкурсе 1949 года, из которых выбрали String</div></div>
+          <div><div class="v">1954</div><div class="l">золото Миланской триеннале</div></div>
+        </div>
+        <div class="nums">
+          <div><div class="v">2004</div><div class="l">перезапуск после остановки производства в 1974</div></div>
+          <div><div class="v up">60+</div><div class="l">стран продаж сегодня</div></div>
+        </div>
+        <blockquote>Тот же дизайн с 1949 года.
+        <cite>String Furniture</cite></blockquote>
+        <figure>
+          <img src="https://commerce-services.bindgarn.com/media/storyblok/f/281765/3482x1969/2311f9b9c7/designers_kajsa_and_nisse-landscape.png" alt="Кайса и Ниссе Стриннинг">
+          <figcaption>Кайса и Нильс Стриннинг. Авторская история — часть продукта, а не приложение к нему.</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="grid3" style="margin:34px 0">
+      <img src="https://commerce-services.bindgarn.com/media/storyblok/f/281765/1146x1116/fca85f7a70/nisse_sitter_square.jpg" alt="Ниссе Стриннинг">
+      <img src="https://commerce-services.bindgarn.com/media/storyblok/f/281765/1668x2088/e632568558/living-room_1_3.jpg" alt="String в интерьере">
+      <img src="https://static.dezeen.com/uploads/2024/10/string-form-us-with-love-center-center_dezeen_2364_col_sq.jpg" alt="String новая коллекция">
+    </div>
+
+    <div class="box why">
+      <h4>Почему конкуренты не скопировали</h4>
+      <p>Заявление «не менялось с 1949 года» доступно ровно одному участнику рынка. Все остальные могут только
+      сказать «вдохновлено пятидесятыми», а это признание вторичности. Наследие — единственный актив,
+      который нельзя ни купить, ни ускорить.</p>
+    </div>
+    <div class="box take">
+      <h4>Что забрать себе</h4>
+      <p>Даже молодой компании стоит уже сегодня зафиксировать дату и чертёж, к которым она будет
+      возвращаться. Через десять лет фраза «эта модель не менялась с 2018 года» будет стоить дороже,
+      чем десять новых коллекций.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= BONUS BLOCK ================= -->
+<section>
+  <div class="wrap">
+    <p class="kicker">Шесть кейсов за пределами мебели</p>
+    <h2>Та же механика в соседних категориях</h2>
+    <p class="lead dim">Эти бренды не делают мебель, но выполнили ровно тот же манёвр — и на них цифры
+    ещё нагляднее. Смотреть их полезно именно потому, что механика видна в чистом виде.</p>
+  </div>
+</section>
+
+<!-- YETI -->
+<div class="case-hero" id="yeti" style="min-height:60vh">
+  <img src="https://i.ytimg.com/vi/rchch9Z5Y3k/maxresdefault.jpg" alt="YETI">
+  <div class="sh"></div>
+  <div class="in">
+    <p class="num">07</p>
+    <h2>YETI — из сумки-холодильника в членство в племени</h2>
+  </div>
+</div>
+<section>
+  <div class="wrap">
+    <div class="grid2">
+      <div>
+        <p><strong>Было:</strong> пластиковый кулер за $30 — товар из категории «расходники для пикника»,
+        где конкурируют исключительно ценой.</p>
+        <p><strong>Что сделали:</strong> взяли ротационное формование из производства байдарок и сделали кулер,
+        который выдерживает медведя и держит лёд неделю. Но главное — <strong>реклама почти не показывает продукт</strong>.
+        YETI снимает короткометражные фильмы про охотников, рыболовных гидов, ковбоев и барбекю-мастеров.
+        Покупатель платит не за холод, а за право считать себя частью этого мира.</p>
+        <p><strong>Почему не скопировали:</strong> Coleman не может снимать кино про суровых мужчин, продаваясь
+        по $29 в супермаркете. Ценовой уровень и право на такой язык связаны жёстко.</p>
+      </div>
+      <div>
+        <div class="nums">
+          <div><div class="v">$29M</div><div class="l">2011</div></div>
+          <div><div class="v up">$147M</div><div class="l">2014</div></div>
+        </div>
+        <div class="nums">
+          <div><div class="v up">$469M</div><div class="l">2016</div></div>
+          <div><div class="v up">$1,41 млрд</div><div class="l">2021</div></div>
+        </div>
+        <div class="vid" data-id="rchch9Z5Y3k">
+          <img src="https://i.ytimg.com/vi/rchch9Z5Y3k/maxresdefault.jpg" alt="">
+          <div class="play"><span>▶</span></div>
+          <div class="cap">Built For The Wild — фильм, в котором продукт почти не появляется</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HASTENS -->
+<div class="case-hero" id="hastens" style="min-height:60vh">
+  <img src="https://i.ytimg.com/vi/3TK-a5FbuPw/maxresdefault.jpg" alt="Hästens">
+  <div class="sh"></div>
+  <div class="in">
+    <p class="num">08</p>
+    <h2>Hästens — из матраса в 600 часов ручной работы</h2>
+  </div>
+</div>
+<section>
+  <div class="wrap">
+    <div class="grid2">
+      <div>
+        <p><strong>Было:</strong> шведская шорная мастерская 1852 года — отсюда конский волос, который до сих пор
+        лежит внутри матрасов. Долгое время — просто хороший локальный производитель кроватей.</p>
+        <p><strong>Что сделали:</strong> в конце 1990-х — начале 2000-х осознанно ушли в ультра-люкс.
+        В 2006 выпустили Vividus и получили мировую прессу как «самый дорогой матрас в мире».
+        Дальше — Grand Vividus в соавторстве с дизайнером интерьеров Феррисом Рафаули, от $400 000,
+        не менее 600 часов ручной сборки на каждый экземпляр.</p>
+        <p><strong>Механика:</strong> цифра «600 часов» работает как рациональное прикрытие для цены,
+        которую невозможно обосновать функцией. Никто не покупает Hästens ради качества сна —
+        покупают ради того, кем это делает владельца. Но объясняют часами и конским волосом.</p>
+      </div>
+      <div>
+        <div class="nums">
+          <div><div class="v">1852</div><div class="l">год основания — шорная мастерская</div></div>
+          <div><div class="v">2006</div><div class="l">Vividus, точка входа в ультра-люкс</div></div>
+        </div>
+        <div class="nums">
+          <div><div class="v up">$400 000</div><div class="l">стартовая цена Grand Vividus</div></div>
+          <div><div class="v">600 ч</div><div class="l">ручной работы на одну кровать</div></div>
+        </div>
+        <div class="vid" data-id="3TK-a5FbuPw">
+          <img src="https://i.ytimg.com/vi/3TK-a5FbuPw/maxresdefault.jpg" alt="">
+          <div class="play"><span>▶</span></div>
+          <div class="cap">Как делают «лучшую кровать в мире» — производственный фильм</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SMEG -->
+<div class="case-hero" id="smeg" style="min-height:60vh">
+  <img src="https://i.ytimg.com/vi/knf_WQRAKyw/maxresdefault.jpg" alt="Smeg FAB28">
+  <div class="sh"></div>
+  <div class="in">
+    <p class="num">09</p>
+    <h2>Smeg FAB28 — из бытовой техники в цвет интерьера</h2>
+  </div>
+</div>
+<section>
+  <div class="wrap">
+    <div class="grid2">
+      <div>
+        <p><strong>Было:</strong> итальянский производитель бытовой техники. Категория, где холодильник —
+        белый параллелепипед, а конкурируют объёмом камеры и классом энергопотребления.</p>
+        <p><strong>Что сделали:</strong> в 1997 году выпустили FAB28 — холодильник с округлыми дверцами,
+        массивной ручкой в духе пятидесятых и, главное, в цвете. Пастельные и яркие корпуса вместо белого.
+        Товар перестал быть техникой и стал предметом декора: его больше не прячут в нишу, его ставят на вид.</p>
+        <p><strong>Дальше:</strong> ту же эстетику масштабировали вниз — с 2014 года чайники, тостеры, миксеры
+        в тех же цветах. И вверх — арт-версии с Dolce&amp;Gabbana: сто расписанных вручную сицилийскими художниками
+        холодильников, отдельные экземпляры до ~$34 000.</p>
+        <p><strong>Почему не скопировали:</strong> Bosch и Siemens строят бренд на инженерной нейтральности.
+        Розовый холодильник разрушил бы их собственное обещание.</p>
+      </div>
+      <div>
+        <figure>
+          <img src="https://i.ytimg.com/vi/cXfJvGU00ck/maxresdefault.jpg" alt="Smeg FAB28">
+          <figcaption>FAB28 — форма пятидесятых, произведённая сегодня. Не реставрация, а переиздание идеи.</figcaption>
+        </figure>
+        <div class="nums">
+          <div><div class="v">1997</div><div class="l">выход FAB28</div></div>
+          <div><div class="v up">~$34 000</div><div class="l">цена расписанных вручную арт-версий</div></div>
+        </div>
+        <div class="vid" data-id="knf_WQRAKyw">
+          <img src="https://i.ytimg.com/vi/knf_WQRAKyw/maxresdefault.jpg" alt="">
+          <div class="play"><span>▶</span></div>
+          <div class="cap">FAB28 — «Free Your Colors»</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LE CREUSET -->
+<div class="case-hero" id="lecreuset" style="min-height:60vh">
+  <img src="https://upload.wikimedia.org/wikipedia/commons/f/f1/Le_Creuset.jpg" alt="Le Creuset">
+  <div class="sh"></div>
+  <div class="in">
+    <p class="num">10</p>
+    <h2>Le Creuset — из чугунной кастрюли в семейную реликвию</h2>
+  </div>
+</div>
+<section>
+  <div class="wrap">
+    <div class="grid2">
+      <div>
+        <p><strong>Было:</strong> французская чугунная кастрюля с эмалью, выпускается с 1925 года.
+        Функционально — посуда. В категории посуды сравнивают вес, теплоёмкость и цену.</p>
+        <p><strong>Что сделали:</strong> перевели продукт в категорию «то, что передают по наследству».
+        Ключевое слово бренда — heirloom, семейная реликвия. Плюс механика коллекционирования:
+        цвета выпускаются сезонно и снимаются с производства, из-за чего у кастрюли появляется
+        свойство коллекционного предмета — редкость.</p>
+        <p><strong>Результат:</strong> около $850 млн выручки и двузначный среднегодовой рост на протяжении
+        примерно пятнадцати лет. В 2020 году бренд получил вторую жизнь в соцсетях — уже не как посуда,
+        а как объект желания.</p>
+      </div>
+      <div>
+        <div class="nums">
+          <div><div class="v">1925</div><div class="l">год основания</div></div>
+          <div><div class="v up">~$850M</div><div class="l">годовая выручка</div></div>
+        </div>
+        <figure>
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/2019_12_cocotte_tomate_Le_Creuset_en_fonte.jpg/1280px-2019_12_cocotte_tomate_Le_Creuset_en_fonte.jpg" alt="Le Creuset cocotte">
+          <figcaption>Цвет как товарная позиция: сезонные оттенки снимаются с производства и становятся редкостью.</figcaption>
+        </figure>
+        <div class="vid" data-id="CoBEffWpG1A">
+          <img src="https://i.ytimg.com/vi/CoBEffWpG1A/maxresdefault.jpg" alt="">
+          <div class="play"><span>▶</span></div>
+          <div class="cap">WSJ: почему люди продолжают покупать кастрюли за $400</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AESOP -->
+<div class="case-hero" id="aesop" style="min-height:60vh">
+  <img src="https://static.dezeen.com/uploads/2024/07/aesop-store-copenhagen-sq.jpg" alt="Aesop">
+  <div class="sh"></div>
+  <div class="in">
+    <p class="num">11</p>
+    <h2>Aesop — из мыла в архитектуру</h2>
+  </div>
+</div>
+<section>
+  <div class="wrap">
+    <div class="grid2">
+      <div>
+        <p><strong>Было:</strong> австралийский бренд средств для тела. Категория, где выигрывают
+        дистрибуцией и рекламным бюджетом.</p>
+        <p><strong>Что сделали:</strong> отказались от единого стандарта магазина. Каждая точка проектируется
+        отдельно, местным архитектурным бюро, из местных материалов. В результате магазин Aesop регулярно
+        попадает в архитектурные издания — то есть бренд получает публикации в медиа, где косметику
+        не рекламируют в принципе. Плюс аскетичная типографика вместо лиц моделей и раковины в зале,
+        чтобы продукт пробовали руками.</p>
+        <p><strong>Результат:</strong> выручка выросла с $28 млн в 2012 году до $537 млн в 2022-м,
+        присутствие — с 8 до 29 рынков. В 2023 году L'Oréal купил Aesop за $2,53 млрд — самая дорогая покупка
+        в истории компании, около 4,7 выручки.</p>
+      </div>
+      <div>
+        <div class="nums">
+          <div><div class="v">$28M</div><div class="l">2012</div></div>
+          <div><div class="v up">$537M</div><div class="l">2022</div></div>
+        </div>
+        <div class="nums">
+          <div><div class="v up">$2,53 млрд</div><div class="l">цена покупки L'Oréal, 2023</div></div>
+          <div><div class="v">~400</div><div class="l">точек продаж в мире</div></div>
+        </div>
+        <figure>
+          <img src="https://upload.wikimedia.org/wikipedia/commons/a/a7/Aesop_store.jpg" alt="Магазин Aesop">
+          <figcaption>Каждый магазин — отдельный архитектурный проект. Розница как медиа-канал.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HERMAN MILLER -->
+<div class="case-hero" id="hm" style="min-height:60vh">
+  <img src="https://static.dezeen.com/uploads/2024/09/herman-miller-gaming-faile-deluxx-fulxx-chairs_dezeen_2364_sq-1.jpg" alt="Herman Miller Gaming">
+  <div class="sh"></div>
+  <div class="in">
+    <p class="num">12</p>
+    <h2>Herman Miller Gaming — то же кресло, другая полка</h2>
+  </div>
+</div>
+<section>
+  <div class="wrap">
+    <div class="grid2">
+      <div>
+        <p><strong>Было:</strong> Embody — эргономичное офисное кресло премиум-класса. Продаётся корпоративным
+        закупщикам, которые сравнивают его с Steelcase по таблице характеристик и выбивают скидку за объём.</p>
+        <p><strong>Что сделали:</strong> в июле 2020 года запустили партнёрство с Logitech G и выпустили
+        Embody Gaming Chair за $1 495. Изучили посадку профессиональных киберспортсменов, добавили слой пены
+        с медью для отвода тепла — и перенесли продукт в категорию «снаряжение для игрока».</p>
+        <p><strong>Суть манёвра:</strong> каркас, механика и эргономика — те же. Изменились аудитория,
+        канал и смысл покупки. Офисное кресло покупает компания и торгуется. Геймерское кресло покупает
+        человек себе, и это покупка про идентичность, а не про бюджет.</p>
+      </div>
+      <div>
+        <div class="nums">
+          <div><div class="v">2020</div><div class="l">запуск направления вместе с Logitech G</div></div>
+          <div><div class="v up">$1 495</div><div class="l">цена Embody Gaming</div></div>
+        </div>
+        <div class="box take" style="margin-top:0">
+          <h4>Почему это важно для мебельной фабрики</h4>
+          <p style="margin:0">Это самый дешёвый из всех двенадцати манёвров. Не нужен новый продукт, не нужно
+          наследие, не нужны десять лет. Нужно найти вторую аудиторию, для которой ваш существующий продукт
+          решает вопрос идентичности, а не задачу закупки.</p>
+        </div>
+        <div class="vid" data-id="ExbmdD1WS9Q">
+          <img src="https://i.ytimg.com/vi/ExbmdD1WS9Q/maxresdefault.jpg" alt="">
+          <div class="play"><span>▶</span></div>
+          <div class="cap">Обзор Embody Gaming — как аудитория говорит о том же кресле</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SVODKA ================= -->
+<section id="svod">
+  <div class="wide">
+    <p class="kicker">Сводка</p>
+    <h2>Кем себя чувствует покупатель</h2>
+    <p class="lead dim" style="max-width:62ch">Главная колонка — третья. Именно она определяет цену,
+    и именно её не может скопировать конкурент.</p>
+    <div class="tblwrap">
+      <table class="tbl">
+        <thead><tr><th>Бренд</th><th>Из какой категории вышли</th><th>Кем становится покупатель</th><th>Рациональное прикрытие</th></tr></thead>
+        <tbody>
+          <tr><td>RH</td><td>Магазин товаров для дома</td><td>Человек со вкусом уровня Hermès</td><td>«Это инвестиция в timeless-качество»</td></tr>
+          <tr><td>Casper</td><td>Производитель матрасов</td><td>Человек, вкладывающийся в здоровье</td><td>«Сон — основа продуктивности»</td></tr>
+          <tr><td>Muuto</td><td>Скандинавская мебель</td><td>Архитектор с прогрессивным взглядом</td><td>«Доступный люкс, а не переплата за имя»</td></tr>
+          <tr><td>Vipp</td><td>Мусорные вёдра</td><td>Человек, у которого даже ведро из MoMA</td><td>«Служит десятилетиями, не меняется с 1939»</td></tr>
+          <tr><td>Floyd</td><td>Мебель плоской упаковки</td><td>Человек, строящий жизнь, а не арендующий её</td><td>«Переедет со мной и прослужит вечно»</td></tr>
+          <tr><td>String</td><td>Книжные полки</td><td>Человек, знающий, что такое настоящий дизайн</td><td>«Проверено семьюдесятью годами»</td></tr>
+          <tr><td>YETI</td><td>Сумки-холодильники</td><td>Человек, живущий на природе всерьёз</td><td>«Держит лёд неделю, выдерживает медведя»</td></tr>
+          <tr><td>Hästens</td><td>Матрасы</td><td>Человек, для которого сон — привилегия</td><td>«600 часов ручной работы, натуральные материалы»</td></tr>
+          <tr><td>Smeg</td><td>Бытовая техника</td><td>Человек, у которого кухня — это высказывание</td><td>«Итальянское производство, служит годами»</td></tr>
+          <tr><td>Le Creuset</td><td>Кухонная посуда</td><td>Человек, создающий семейную традицию</td><td>«Передаётся по наследству, пожизненная гарантия»</td></tr>
+          <tr><td>Aesop</td><td>Косметика</td><td>Человек, живущий в мире архитектуры и текста</td><td>«Состав, веганство, отсутствие лишнего»</td></tr>
+          <tr><td>Herman Miller</td><td>Офисные кресла</td><td>Игрок, относящийся к себе профессионально</td><td>«Эргономика, изученная на киберспортсменах»</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ZAKONY ================= -->
+<section id="zakony">
+  <div class="wrap">
+    <p class="kicker">Что общего</p>
+    <h2>Семь правил, которые повторяются во всех двенадцати</h2>
+    <div class="laws">
+      <div class="law"><div>
+        <h3>Категорию не выигрывают — её меняют</h3>
+        <p>Ни один из этих брендов не победил в своей исходной категории. Все двенадцать из неё вышли.
+        Борьба за первое место среди матрасов, полок и кулеров велась бы ценой.</p>
+      </div></div>
+      <div class="law"><div>
+        <h3>Продукт может не меняться вовсе</h3>
+        <p>Vipp не менял ведро пятьдесят семь лет. String повторяет чертёж 1949 года. Herman Miller
+        оставил кресло тем же и поменял только полку. Меняется рамка вокруг продукта, а не он сам.</p>
+      </div></div>
+      <div class="law"><div>
+        <h3>Эмоции нужно прикрывать рационально</h3>
+        <p>Человек выбирает идентичностью, а объясняет функцией. Дайте ему эту объяснительную формулу заранее —
+        долговечность, здоровье, наследование, инвестиция. Без неё покупка не совершится.</p>
+      </div></div>
+      <div class="law"><div>
+        <h3>Цену поднимают до того, как рынок разрешит</h3>
+        <p>RH подняли цены в разгар рецессии. Hästens ушли в ультра-люкс, не дожидаясь спроса.
+        Цена — не следствие позиционирования, а его инструмент: она сама сообщает, в каком ряду стоит товар.</p>
+      </div></div>
+      <div class="law"><div>
+        <h3>Канал продаж — это заявление о себе</h3>
+        <p>Muuto и String идут через архитекторов, не через масс-ритейл. Aesop сделал магазин архитектурным
+        объектом. Тот, кто вас рекомендует, определяет, кем вас считают.</p>
+      </div></div>
+      <div class="law"><div>
+        <h3>Ассортимент сокращают, а не расширяют</h3>
+        <p>RH резали SKU. Vipp десятилетиями держал один продукт. Широкий ассортимент — сигнал категории
+        «магазин»; узкий — сигнал категории «бренд».</p>
+      </div></div>
+      <div class="law"><div>
+        <h3>Скопировать может только тот, кому нечего терять</h3>
+        <p>В каждом кейсе конкурент не повторил манёвр не из-за глупости, а потому что повторение
+        разрушило бы его текущую выручку. Это и есть настоящая защита позиции — сильнее патента.</p>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TEBE ================= -->
+<section id="tebe">
+  <div class="wrap">
+    <p class="kicker">Перенос</p>
+    <h2>Что из этого применимо к мебельному производству</h2>
+    <p class="lead">Самые близкие кейсы — Floyd и RH. Оба делают ровно то, о чём был исходный пост:
+    дают рациональное прикрытие эмоциональному выбору.</p>
+
+    <div class="grid2" style="margin-top:40px">
+      <div>
+        <div class="box take">
+          <h4>Ходы, доступные без нового продукта</h4>
+          <ul>
+            <li><strong>Назвать дату.</strong> Если какая-то модель или узел не менялись — зафиксировать это
+            публично. «Эта конструкция не менялась с такого-то года». Стоит ноль, работает как у String и Vipp.</li>
+            <li><strong>Сменить носитель.</strong> Прайс и каталог → книга об интерьере, где ваша мебель
+            стоит внутри сценариев жизни. Ход RH, самый воспроизводимый из всех.</li>
+            <li><strong>Обещание «останется с тобой».</strong> Разборность, ремонтопригодность, доступность
+            запчастей через десять лет, выкуп и перепродажа б/у. Ход Floyd — и он подтверждается процессом,
+            а не словами, что для фабрики выполнимо.</li>
+            <li><strong>Вторая аудитория для того же продукта.</strong> Ход Herman Miller: найти группу,
+            для которой существующее изделие решает вопрос идентичности, а не задачу закупки.</li>
+            <li><strong>Канал как сигнал.</strong> Дизайнеры и архитекторы вместо маркетплейса —
+            или, как минимум, отдельная линия и отдельный язык для них.</li>
+          </ul>
+        </div>
+      </div>
+      <div>
+        <div class="box why">
+          <h4>О чём предупреждают эти кейсы</h4>
+          <ul>
+            <li><strong>Casper:</strong> смена категории поднимает потолок цены, но не чинит юнит-экономику.
+            Если стоимость привлечения растёт быстрее выручки, красивая история только ускорит проблему.</li>
+            <li><strong>RH:</strong> манёвр требует готовности потерять часть текущей аудитории.
+            Половинчатое исполнение — самое опасное: вы теряете старых покупателей и не приобретаете новых.</li>
+            <li><strong>Смена категории несовместима с глубокими скидками.</strong> Одна распродажа
+            минус сорок процентов возвращает бренд на первый слой мгновенно.</li>
+          </ul>
+        </div>
+        <div class="box">
+          <h4>Вопрос, с которого стоит начать</h4>
+          <p style="margin:0">Не «чем наша мебель лучше», а: <strong>кем чувствует себя человек,
+          который поставил её у себя дома, — и как он объяснит эту покупку мужу, жене или самому себе?</strong>
+          Первое определит цену. Второе определит, состоится ли покупка вообще.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SOURCES ================= -->
+<section>
+  <div class="wrap">
+    <p class="kicker">Проверка</p>
+    <h2>Источники и уточнения к цифрам</h2>
+    <div class="box" style="border-left:2px solid var(--accent)">
+      <h4>Что было поправлено относительно исходного текста</h4>
+      <ul>
+        <li><strong>RH:</strong> $3,76 млрд — это пик <em>финансового 2022 года</em>, а не 2024-го.
+        За финансовый 2024 год RH показал $3,18 млрд при росте 5%.</li>
+        <li><strong>Casper:</strong> $497 млн — выручка <em>2020</em> года, не 2019-го. За 2019 год — $357,9 млн,
+        за 2018-й — около $250 млн. IPO прошло по $12 за акцию (коридор снижали с $17–19), а выкуп
+        Durational Capital в ноябре 2021 — по $6,90 за акцию.</li>
+        <li><strong>RH Members:</strong> членство сегодня стоит $200 в год, цифра $175 — из более ранних источников.</li>
+        <li><strong>Floyd Kickstarter:</strong> точная сумма — $256 273 от 1 395 человек при цели $18 000.</li>
+        <li><strong>Vipp и String:</strong> частные компании, публичной отчётности по выручке нет —
+        все нефинансовые факты приведены по официальным материалам брендов и музейным каталогам.</li>
+      </ul>
+    </div>
+    <div class="src">
+      <p><a href="https://en.wikipedia.org/wiki/RH_(company)">RH (company) — Wikipedia</a><br>
+      <a href="https://ir.rh.com/news-events/detail/261/rh-reports-fourth-quarter-and-fiscal-2024-results">RH — результаты 4 квартала и 2024 финансового года</a><br>
+      <a href="https://www.forbes.com/sites/pamdanziger/2020/06/07/gary-friedman-presents-a-new-expansive-luxury-vision-for-rh-but-can-it-be-realized/">Forbes — люксовая стратегия Гэри Фридмана</a><br>
+      <a href="https://www.company-histories.com/Restoration-Hardware-Inc-Company-History.html">История Restoration Hardware</a><br>
+      <a href="https://www.hometextilestoday.com/business-news/caspers-prospectus-touts-432b-global-sleep-economy/">Casper S-1 и «экономика сна» на $432 млрд</a><br>
+      <a href="https://www.cnbc.com/2021/11/15/mattress-maker-casper-to-be-taken-private-by-pe-firm-durational-capital.html">CNBC — уход Casper с биржи</a><br>
+      <a href="https://www.globenewswire.com/news-release/2017/12/12/1253435/0/en/knoll-announces-plan-to-acquire-muuto-muuto-s-fast-growing-affordable-luxury-brand-perfect-complement-to-knoll-s-timeless-design-portfolio.html">Knoll о покупке Muuto — цифры роста и EBITDA</a><br>
+      <a href="https://www.dezeen.com/2017/12/15/knoll-buys-scandinavian-brand-muuto-300-million-deal-business-news/">Dezeen — сделка Knoll и Muuto</a></p>
+
+      <p><a href="https://vipp.com/en/world-of-vipp/our-story/heritage/from-marie-to-moma-and-beyond">Vipp — «От Мари до MoMA и дальше»</a><br>
+      <a href="https://www.moma.org/collection/works/130957">MoMA — Holger Nielsen, Pedal Bin (model 15), 1939</a><br>
+      <a href="https://www.kickstarter.com/projects/957579505/the-floyd-leg">Kickstarter — The Floyd Leg</a><br>
+      <a href="https://www.forbes.com/sites/alexandrasternlicht/2021/04/22/floyd-raises-15-million-series-b-to-expand-sustainable-furniture-brand/">Forbes — раунд B компании Floyd</a><br>
+      <a href="https://businessofhome.com/articles/floyd-is-acquired">Business of Home — продажа Floyd</a><br>
+      <a href="https://www.stringfurniture.com/en-us/our-world/our-designers/designers-nisse-and-kajsa-strinning">String — Ниссе и Кайса Стриннинг</a><br>
+      <a href="https://en.wikipedia.org/wiki/Nisse_Strinning">Nisse Strinning — Wikipedia</a><br>
+      <a href="https://leaders.com/articles/growth/brand-strategy-yeti/">YETI — стратегия бренда и динамика выручки</a><br>
+      <a href="https://www.forbes.com/sites/katiekiefner/2020/04/20/the-new-400000-bed-that-already-has-a-waiting-list/">Forbes — кровать Hästens за $400 000</a><br>
+      <a href="https://www.smeg.com/us/company/history">Smeg — история компании и FAB28</a><br>
+      <a href="https://en.wikipedia.org/wiki/Le_Creuset">Le Creuset — Wikipedia</a><br>
+      <a href="https://www.prnewswire.com/news-releases/natura-co-sells-aesop-to-loreal-301788936.html">Natura &amp;Co — продажа Aesop компании L'Oréal</a><br>
+      <a href="https://www.logitechg.com/en-us/discover/partnerships/herman-miller-embody">Logitech G × Herman Miller — Embody Gaming</a></p>
+    </div>
+    <hr>
+    <p class="small dim">Фотографии принадлежат правообладателям и приведены здесь как иллюстративный
+    материал для внутреннего изучения. Исторические снимки — из официальных архивов брендов
+    и Wikimedia Commons. Видео воспроизводится с YouTube по нажатию.</p>
+  </div>
+</section>
+
+<script>
+// YouTube запрещает встраивание со страниц, открытых как локальный файл (ошибка 153).
+// Поэтому: с http(s) — играем прямо на странице, с file:// — открываем ролик на YouTube.
+var CAN_EMBED = location.protocol === 'http:' || location.protocol === 'https:';
+
+document.querySelectorAll('.vid').forEach(function(v){
+  var id = v.dataset.id;
+  if(!id) return;
+
+  // прямая ссылка на ролик есть всегда — на случай запрета встраивания
+  var a = document.createElement('a');
+  a.className = 'yt';
+  a.href = 'https://www.youtube.com/watch?v=' + id;
+  a.target = '_blank';
+  a.rel = 'noopener';
+  a.textContent = 'YouTube ↗';
+  a.addEventListener('click', function(e){ e.stopPropagation(); });
+  v.appendChild(a);
+
+  v.addEventListener('click', function(){
+    if(v.dataset.loaded) return;
+    if(!CAN_EMBED){
+      window.open('https://www.youtube.com/watch?v=' + id, '_blank', 'noopener');
+      return;
+    }
+    v.dataset.loaded = 1;
+    v.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + id +
+      '?autoplay=1&rel=0&playsinline=1" allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture" ' +
+      'referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>';
+  });
+});
+
+// подсказка, если файл открыт локально
+if(!CAN_EMBED){
+  document.querySelectorAll('.vidrow, .vid').forEach(function(row){
+    if(row.classList.contains('vid') && row.parentElement.classList.contains('vidrow')) return;
+    var n = document.createElement('p');
+    n.className = 'vidnote';
+    n.textContent = 'Файл открыт локально — ролики откроются на YouTube в новой вкладке.';
+    row.insertAdjacentElement('afterend', n);
+  });
+}
+// если фото не загрузилось — не показываем сломанную иконку
+document.querySelectorAll('img').forEach(function(im){
+  im.addEventListener('error', function(){
+    var f = im.closest('figure');
+    if(f){ f.classList.add('broken'); }
+    else { im.style.display='none'; }
+  });
+});
+</script>
+</body>
+</html>
