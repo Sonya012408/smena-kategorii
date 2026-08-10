@@ -155,6 +155,47 @@ hr{border:0;border-top:1px solid var(--line);margin:44px 0}
   .src{columns:1}
   .law{grid-template-columns:52px 1fr;gap:16px}
 }
+
+/* ---------- печать / экспорт в PDF ---------- */
+@media print{
+  @page{size:A4 landscape;margin:0}
+  html,body{background:#0d0c0b !important;
+    -webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{font-size:10.5pt;line-height:1.5}
+  #nav{display:none !important}
+
+  /* каждый экран начинается с новой страницы */
+  section,.case-hero{break-before:page;page-break-before:always}
+  #cover{break-before:auto;page-break-before:avoid;min-height:0;height:196mm;padding-top:0}
+  section{padding:15mm 16mm}
+  .case-hero{min-height:0;height:196mm}
+  .case-hero .in{padding:0 16mm 18mm}
+  #cover .in{padding:0 16mm}
+
+  /* ничего не режем посередине */
+  figure,blockquote,.box,.nums,.law,.vid,.ba,.grid3,.vidrow{
+    break-inside:avoid;page-break-inside:avoid}
+  h2,h3{break-after:avoid;page-break-after:avoid}
+  p,li{orphans:3;widows:3}
+
+  /* видео в бумаге — кадр плюс печатный адрес */
+  .vid .play{display:none}
+  .vid img{opacity:1}
+  .vid .cap{position:static;background:none;padding:10px 0 0}
+  .vid .yt{position:static;display:inline-block;margin:8px 0 0;background:none;
+    border:0;padding:0;color:var(--accent)}
+  .vid .yt:after{content:" · " attr(href);text-transform:none;letter-spacing:0;color:var(--dim)}
+  .vidnote{display:none}
+
+  h1{font-size:52pt}
+  h2{font-size:24pt}
+  .lead{font-size:13pt}
+  .nums .v{font-size:20pt}
+  blockquote{font-size:14pt}
+  a{text-decoration:none}
+  .src{columns:2;font-size:9pt}
+  .tbl{font-size:9pt} .tbl th,.tbl td{padding:9px 8px}
+}
 </style>
 </head>
 <body>
@@ -165,6 +206,7 @@ hr{border:0;border-top:1px solid var(--line);margin:44px 0}
   <a href="#floyd">Floyd</a><a href="#string">String</a><a href="#yeti">Yeti</a><a href="#hastens">Hästens</a>
   <a href="#smeg">Smeg</a><a href="#lecreuset">Le Creuset</a><a href="#aesop">Aesop</a><a href="#hm">Herman Miller</a>
   <a href="#svod">Сводка</a><a href="#zakony">Законы</a><a href="#tebe">Тебе</a>
+  <a href="smena-kategorii.pdf" download style="margin-left:auto;color:var(--accent);border-color:var(--accent)">PDF ↓</a>
 </div></nav>
 
 <!-- ================= COVER ================= -->
